@@ -76,7 +76,7 @@ BuildRequires:  gdbm-devel
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libsasl2)
 BuildRequires:  tcp_wrappers-devel
-BuildRequires:  openldap-devel
+BuildRequires:  pkgconfig(ldap)
 BuildRequires:	openssl
 
 %description

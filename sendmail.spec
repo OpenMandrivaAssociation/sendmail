@@ -66,6 +66,7 @@ Requires:	bash >= 2.0
 Requires:	cyrus-sasl
 Requires:	openssl
 Requires: 	setup
+BuildRequires:	m4
 BuildRequires:	make
 BuildRequires:  db-devel
 BuildRequires:  pkgconfig(libnsl)

@@ -182,6 +182,8 @@ export confLIBDIR=%{_libdir}
 %install
 mkdir -p %buildroot/{%_sysconfdir/sysconfig,%{_unitdir},%_sysconfdir/pam.d}
 mkdir -p %buildroot/{%_bindir,%_libdir,%{sendmaildir},%{_mandir}/man{1,5,8},%_sbindir}
+# install(1) creates a file named sbin when that directory is missing.
+mkdir -p %{buildroot}/usr/sbin
 mkdir -p %buildroot/{var/log,var/spool,%_datadir/sendmail-cf,%_includedir/libmilter}
 mkdir -p %buildroot/%_docdir/sendmail
 
@@ -314,7 +316,8 @@ sh %{SOURCE13}
 popd
 
 %if %{alternatives}
-mv %{buildroot}%{_sbindir}/sendmail %{buildroot}%{_sbindir}/sendmail.sendmail
+# Upstream installs into /usr/sbin, which is not the sbindir macro on this distribution.
+mv %{buildroot}/usr/sbin/sendmail %{buildroot}/usr/sbin/sendmail.sendmail
 mv %{buildroot}/%{sendmaildir}/sendmail %{buildroot}/%{sendmaildir}/sendmail.sendmail
 %endif
 

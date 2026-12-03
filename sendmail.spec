@@ -16,7 +16,6 @@ Conflicts:	vacation postfix
 URL:		https://www.sendmail.com/sm/open_source/
 
 Source0:	ftp://ftp.sendmail.org/pub/sendmail/%{name}.%{version}.tar.gz
-Source2:	ftp://ftp.sendmail.org/pub/sendmail/%{name}.%{version}.tar.gz.sig
 Source3:	aliases
 Source4:	sendmail.sysconfig
 Source5:	sendmail-etc-mail-Makefile

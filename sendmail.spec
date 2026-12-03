@@ -46,9 +46,6 @@ Patch15:	sendmail-8.14.8-link.patch
 Patch16:	socket_activation.patch
 # (cjw) fix build
 Patch17:	sendmail-8.15.1-format-security.patch
-# from fedora: fix build with openssl 1.1
-# https://bugzilla.redhat.com/show_bug.cgi?id=1400239
-Patch18:	sendmail-8.18.2-openssl-1.1.0-fix.patch
 # from fedora: another openssl 1.1 fix
 # https://bugzilla.redhat.com/show_bug.cgi?id=1473971
 Patch19:	sendmail-8.18.2-openssl-1.1.0-ecdhe-fix.patch
@@ -174,7 +171,9 @@ perl -pi -e 's|\`sh \$BUILDTOOLS\/bin\/find_m4.sh\`|\/usr\/bin\/m4|g' cf/cf/Buil
 %build
 
 %serverbuild
-export RPM_OPT_FLAGS="%optflags -DNETINET6 -DHAS_GETHOSTBYNAME2"
+# 8.18 is K&R C. glibc flock() works; the Linux probe still turns it off
+# after kernel 2.4, and Berkeley DB 5+ refuses to build without it.
+export RPM_OPT_FLAGS="%optflags -std=gnu17 -DNETINET6 -DHAS_GETHOSTBYNAME2 -DHASFLOCK=1"
 
 export confLIBDIR=%{_libdir}
 

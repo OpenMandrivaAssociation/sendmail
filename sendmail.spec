@@ -216,7 +216,10 @@ cat cf/cf/submit.mc | \
 
 %make_install MANROOT=%{_mandir}/man $ID install -C $OBJDIR/smrsh
 
-ln -sf ../sbin/makemap %{buildroot}/usr/bin/makemap
+# bin and sbin are the same directory here, so this name would be the same file.
+%if "%{_sbindir}" != "%{_bindir}"
+ln -sf ../sbin/makemap %{buildroot}%{_bindir}/makemap
+%endif
 
 # install docs by hand - do it in builddir instead of RPM_BUILD_ROOT
 rm -fr sendmail-docs
@@ -450,7 +453,9 @@ fi
 %attr(0555,bin,bin) /usr/bin/vacation
 /usr/bin/hoststat
 /usr/bin/purgestat
-/usr/bin/makemap
+%if "%{_sbindir}" != "%{_bindir}"
+%{_bindir}/makemap
+%endif
 %attr(0555,bin,bin) /usr/sbin/makemap
 %attr(0555,bin,bin) /usr/sbin/editmap
 %attr(0555,bin,bin) /usr/sbin/mail.local
